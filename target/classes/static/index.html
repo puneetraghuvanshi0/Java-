@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Employee Performance Appraisal System</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Sidebar -->
+        <aside class="sidebar glass-panel">
+            <div class="logo">
+                <i class="fa-solid fa-chart-line"></i>
+                <h2>EvalCloud</h2>
+            </div>
+            <nav>
+                <ul>
+                    <li class="active" id="nav-dashboard"><i class="fa-solid fa-table-columns"></i> Dashboard</li>
+                    <li id="nav-employees"><i class="fa-solid fa-users"></i> Directory</li>
+                    <li id="nav-settings"><i class="fa-solid fa-gear"></i> Settings</li>
+                </ul>
+            </nav>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="content">
+            <header class="topbar glass-panel">
+                <div class="search-bar">
+                    <i class="fa-solid fa-search"></i>
+                    <input type="text" placeholder="Search evaluations...">
+                </div>
+                <div class="user-profile">
+                    <span>Admin</span>
+                    <div class="avatar">A</div>
+                </div>
+            </header>
+
+            <div id="view-dashboard" class="view-section active">
+                <div class="dashboard-header">
+                    <h1>Dashboard Overview</h1>
+                    <button class="primary-btn pulse-glow" onclick="showAddEmployeeModal()"><i class="fa-solid fa-plus"></i> New Employee</button>
+                </div>
+                
+                <div class="stats-cards">
+                    <div class="stat-card glass-panel">
+                        <div class="stat-icon"><i class="fa-solid fa-user-group"></i></div>
+                        <div class="stat-info">
+                            <h3 style="color: var(--text-muted); font-size: 0.9rem; margin-bottom:4px; font-weight: 600;">Total Employees</h3>
+                            <h2 id="total-employees" style="font-size: 2rem;">0</h2>
+                        </div>
+                    </div>
+                    <div class="stat-card glass-panel">
+                        <div class="stat-icon"><i class="fa-solid fa-file-contract"></i></div>
+                        <div class="stat-info">
+                            <h3 style="color: var(--text-muted); font-size: 0.9rem; margin-bottom:4px; font-weight: 600;">Total Appraisals</h3>
+                            <h2 id="total-appraisals" style="font-size: 2rem;">0</h2>
+                        </div>
+                    </div>
+                    <div class="stat-card glass-panel">
+                        <div class="stat-icon"><i class="fa-solid fa-star-half-stroke"></i></div>
+                        <div class="stat-info">
+                            <h3 style="color: var(--text-muted); font-size: 0.9rem; margin-bottom:4px; font-weight: 600;">System Average Rating</h3>
+                            <h2 id="avg-rating" style="font-size: 2rem;">0.0</h2>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="recent-section">
+                    <h2>Employee Directory & Evaluations</h2>
+                    <div class="table-container glass-panel">
+                        <table id="employees-table">
+                            <thead>
+                                <tr>
+                                    <th>Employee Name</th>
+                                    <th>Email</th>
+                                    <th>Job Title</th>
+                                    <th>Department</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="employees-list">
+                                <!-- Data injected via JS -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Modals -->
+            <div id="add-employee-modal" class="modal-overlay hidden">
+                <div class="modal glass-panel">
+                    <h2>Add New Employee</h2>
+                    <form id="add-employee-form" style="margin-top: 20px;">
+                        <div class="form-group">
+                            <label>Full Name</label>
+                            <input type="text" id="emp-name" placeholder="E.g. Jane Doe" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Email Address</label>
+                            <input type="email" id="emp-email" placeholder="E.g. jane@company.com" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Job Title</label>
+                            <input type="text" id="emp-title" placeholder="E.g. Senior Designer" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Department</label>
+                            <input type="text" id="emp-dept" placeholder="E.g. Creative" required>
+                        </div>
+                        <div class="form-actions">
+                            <button type="button" class="secondary-btn" onclick="closeModal('add-employee-modal')">Cancel</button>
+                            <button type="submit" class="primary-btn">Save Employee</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+
+            <div id="add-appraisal-modal" class="modal-overlay hidden">
+                <div class="modal glass-panel">
+                    <h2>Performance Review</h2>
+                    <p style="color: var(--text-muted); margin-bottom: 20px;">Evaluate <strong id="appraisal-emp-name" style="color: var(--text-color);"></strong></p>
+                    <form id="add-appraisal-form">
+                        <input type="hidden" id="appraisal-emp-id">
+                        <div class="form-group">
+                            <label>Review Period</label>
+                            <input type="text" id="app-period" placeholder="e.g. Q1 2024, Annual 2024" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Performance Rating (1-5)</label>
+                            <input type="number" id="app-rating" min="1" max="5" placeholder="5" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Constructive Feedback</label>
+                            <textarea id="app-feedback" rows="4" placeholder="Detail the employee's achievements and areas for improvement..." required></textarea>
+                        </div>
+                        <div class="form-actions">
+                            <button type="button" class="secondary-btn" onclick="closeModal('add-appraisal-modal')">Cancel</button>
+                            <button type="submit" class="primary-btn">Submit Appraisal</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+
+            <div id="view-appraisals-modal" class="modal-overlay hidden">
+                <div class="modal large glass-panel">
+                    <div class="modal-header">
+                        <h2>Evaluation History</h2>
+                        <button class="close-btn" onclick="closeModal('view-appraisals-modal')"><i class="fa-solid fa-xmark"></i></button>
+                    </div>
+                    <p style="color: var(--text-muted); margin-bottom: 20px;">Viewing records for <strong id="view-appraisal-emp-name" style="color: var(--text-color);"></strong></p>
+                    <div class="appraisals-list" id="emp-appraisals-list">
+                        <!-- Injected via JS -->
+                    </div>
+                </div>
+            </div>
+            
+        </main>
+    </div>
+    
+    <!-- Notification Toast -->
+    <div id="toast" class="toast hidden">Action successful!</div>
+
+    <script src="app.js"></script>
+</body>
+</html>

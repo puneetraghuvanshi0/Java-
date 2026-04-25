@@ -1,0 +1,6 @@
+com\cbe\controller\ApiController.class
+com\cbe\AppraisalApplication.class
+com\cbe\repository\AppraisalRepository.class
+com\cbe\model\Employee.class
+com\cbe\model\Appraisal.class
+com\cbe\repository\EmployeeRepository.class
